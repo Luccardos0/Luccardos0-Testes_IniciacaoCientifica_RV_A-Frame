@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Cena 2 - Trajetória do Múon</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/ui-style.css">
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="js/aframe-components.js"></script>
+    <script src="js/muon-simulation.js"></script>
+</head>
+<body>
+    <div class="ui-layer">
+       <!-- <div class="card info-box cena2">
+            <h2 class="cena2">Trajetória do Múon</h2>
+            <p>
+                Os múons são partículas instáveis.<br>
+                1. Raio Solar (laranja)<br>
+                2. 1ª Geração (roxo)<br>
+                3. 2ª Geração (rosa suave)<br><br>
+                Use o botão switch para ligar ou desligar a visualização da trajetória tracejada.
+            </p>
+        </div>-->
+        
+        <div class="card nav-box">
+            <div>
+                <button class="btn btn-1" onclick="location.href='index.html'">Cena 1</button>
+                <button class="btn btn-2 cena2" onclick="location.href='cena2.html'">Cena 2</button>
+                <button class="btn btn-1" onclick="location.href='cena3.html'">Cena 3</button>
+                <button class="btn btn-1" onclick="location.href='cena4.html'">Cena 4</button>
+                <button class="btn btn-1" onclick="location.href='cena5.html'">Cena 5</button>
+            </div>
+            
+            <div class="toggle-container">
+                <label class="switch">
+                    <input type="checkbox" id="chkTrace" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label-text" onclick="document.getElementById('chkTrace').click()">Mostrar Trajetória</span>
+            </div>
+        </div>
+    </div>
+
+    <a-scene id="sceneCena2" shadow="type: pcfsoft">
+        <a-assets>
+            <img id="imSun" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Map_of_the_full_sun.jpg/1280px-Map_of_the_full_sun.jpg">
+            <img id="imEarth" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Blue_Marble_2002.png/1280px-Blue_Marble_2002.png">
+            <img id="imSky" src="https://jocoteles.github.io/Minicurso-A-Frame-VR/TychoSkymap.t4_04096x02048.jpg">
+        </a-assets>
+
+        <a-entity id="rig" position="0 0 2">
+            <a-camera look-controls wasd-controls position="0 1.6 0">
+                <a-cursor raycaster="objects: .raycastable" material="color: #FF00FF; shader: flat" position="0 0 -1" geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.015"></a-cursor>
+            </a-camera>
+            <a-entity cursor="rayOrigin: mouse" raycaster="objects: .raycastable"></a-entity>
+            <a-entity laser-controls="hand: left" raycaster="objects: .raycastable; far: 5"></a-entity>
+            <a-entity laser-controls="hand: right" raycaster="objects: .raycastable; far: 5"></a-entity>
+        </a-entity>
+
+        <!-- ======================================================= -->
+<!-- CONTROLES FLUTUANTES FRONTAIS (CENA 2 - ESPAÇADO)       -->
+<!-- ======================================================= -->
+<a-entity position="0 0.7 -1.8" rotation="-20 0 0" painel-explicativo="cenaAtual: 2">
+    <!-- BOTÃO INFO -->
+    <a-entity class="btn-toggle-info raycastable" position="-0.38 0 0">
+        <a-box class="raycastable" width="0.52" height="0.26" depth="0.04" material="color: #2A6F97; roughness: 0.5"></a-box>
+        <a-entity position="0 0 0.025" text="value: INFO; color: #FFFFFF; align: center; width: 1.8; font: roboto"></a-entity>
+    </a-entity>
+
+    <!-- NAVEGAÇÃO ENTRE CENAS -->
+    <a-entity position="0.35 0 0">
+        <a-entity position="0 0.13 0" text="value: SWITCH SCENE; color: #FFD1DC; align: center; width: 1.2; font: roboto"></a-entity>
+        <a-box class="btn-cena-anterior raycastable" position="-0.15 -0.04 0" width="0.24" height="0.18" depth="0.04" material="color: #A83264; roughness: 0.4">
+            <a-triangle position="0 0 0.025" rotation="0 0 90" vertex-a="0 0.04 0" vertex-b="-0.03 -0.02 0" vertex-c="0.03 -0.02 0" material="color: #FFFFFF; shader: flat; side: double"></a-triangle>
+        </a-box>
+        <a-box class="btn-cena-proxima raycastable" position="0.15 -0.04 0" width="0.24" height="0.18" depth="0.04" material="color: #A83264; roughness: 0.4">
+            <a-triangle position="0 0 0.025" rotation="0 0 -90" vertex-a="0 0.04 0" vertex-b="-0.03 -0.02 0" vertex-c="0.03 -0.02 0" material="color: #FFFFFF; shader: flat; side: double"></a-triangle>
+        </a-box>
+    </a-entity>
+
+    <!-- BOTÃO INFERIOR RETANGULAR (COM MAIS ESPAÇO E TEXTO BRANCO) -->
+    <a-entity class="btn-toggle-trr-3d raycastable" position="-0.01 -0.30 0">
+        <a-box class="raycastable" width="1.26" height="0.22" depth="0.04" material="color: #00AA55; roughness: 0.5"></a-box>
+        <a-entity class="texto-btn-trr" position="0 0 0.025" text="value: TRAILS: ON; color: #FFFFFF; align: center; width: 1.8; font: roboto"></a-entity>
+    </a-entity>
+</a-entity>
+
+        <!-- ======================================================= -->
+        <!-- PAINEL POP-UP DE LEITURA (APARECE AO CLICAR EM INFO)    -->
+        <!-- ======================================================= -->
+        <a-entity id="modal-leitura-info" position="0 1.6 -1.8" visible="false" scale="0.001 0.001 0.001">
+            <a-box position="0 0 0" width="2.6" height="1.6" depth="0.08" material="color: #12131C; roughness: 0.5"></a-box>
+            <a-plane position="0 0 0.045" width="2.52" height="1.52" material="color: #58a6ff; shader: flat"></a-plane>
+            <a-plane position="0 0 0.048" width="2.46" height="1.46" material="color: #08090E; shader: flat"></a-plane>
+
+            <a-entity class="texto-conteudo" position="-1.15 0.55 0.055"
+          text="value: Carregando...; font: https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Regular.json; fontImage: https://raw.githubusercontent.com/etiennepinchon/aframe-fonts/master/fonts/roboto/Roboto-Regular.png; color: #FFFFFF; width: 2.3; wrapCount: 32; anchor: left; baseline: top; align: justify"></a-entity>
+
+            <a-entity position="0 -0.55 0.055">
+                <!-- Setas de Paginação Lado a Lado -->
+                <a-box class="btn-voltar-texto raycastable" position="-0.48 0 0" width="0.28" height="0.18" depth="0.04" material="color: #1F3A5F; roughness: 0.4">
+                    <a-triangle position="0 0 0.025" rotation="0 0 90" vertex-a="0 0.04 0" vertex-b="-0.035 -0.02 0" vertex-c="0.035 -0.02 0" material="color: #58a6ff; shader: flat; side: double"></a-triangle>
+                </a-box>
+
+                <a-box class="btn-avancar-texto raycastable" position="-0.16 0 0" width="0.28" height="0.18" depth="0.04" material="color: #1F3A5F; roughness: 0.4">
+                    <a-triangle position="0 0 0.025" rotation="0 0 -90" vertex-a="0 0.04 0" vertex-b="-0.035 -0.02 0" vertex-c="0.035 -0.02 0" material="color: #58a6ff; shader: flat; side: double"></a-triangle>
+                </a-box>
+
+                <!-- Botão Fechar -->
+                <a-box class="btn-fechar-modal raycastable" position="0.32 0 0" width="0.48" height="0.18" depth="0.04" material="color: #B22222; roughness: 0.4">
+                    <a-entity position="0 0 0.025" text="value: CLOSE; color: #FFFFFF; align: center; width: 1.6; font: roboto"></a-entity>
+                </a-box>
+            </a-entity>
+        </a-entity>
+
+        <a-sky src="#imSky" rotation="0 -90 0"></a-sky>
+        <a-entity light="type: ambient; color: #444"></a-entity>
+        <a-entity light="type: directional; color: #FFF; intensity: 1.5; castShadow: true" position="0 20 -8"></a-entity>
+        <a-sphere position="0 25 -8" src="#imSun" radius="5" light="type: point; intensity: 2; distance: 50" material="shader: flat"></a-sphere>
+
+        <a-entity position="0 -4 -8" rotation="0 0 23.4">
+            <a-sphere src="#imEarth" radius="6" shadow="receive: true"></a-sphere>
+            <a-sphere radius="9" material="color: #87CEEB; opacity: 0.15; transparent: true; side: back; blending: additive"></a-sphere>
+        </a-entity>
+    </a-scene>
+</body>
+</html>
